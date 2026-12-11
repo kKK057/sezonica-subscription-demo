@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Мобильный макет цветочной подписки «Сезоники» с графиком и запросом на перенос.">
+  <meta name="theme-color" content="#f5f4f1">
+  <title>Сезоника · Цветочная подписка</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/subscription.js" defer></script>
+</head>
+<body>
+  <header class="masthead page">
+    <strong class="name">сезоника<span>.</span></strong>
+    <a class="source" href="https://sezonica.ru/podpiska">О подписке</a>
+  </header>
+
+  <main class="page layout">
+    <section class="intro" aria-labelledby="page-title">
+      <figure class="image-panel">
+        <img src="./assets/bouquet.jpg" width="800" height="1000" alt="Букет в сливовых и белых оттенках">
+      </figure>
+      <div class="intro-copy">
+        <h1 id="page-title">Цветочная<br>подписка</h1>
+        <p>Четыре букета. По одному в неделю.</p>
+      </div>
+    </section>
+
+    <section class="schedule-panel" aria-labelledby="schedule-title">
+      <header class="schedule-header">
+        <h2 id="schedule-title">Мои доставки</h2>
+        <span class="plan">Размер M</span>
+      </header>
+      <ol class="schedule">
+        <li class="delivery is-next">
+          <time class="date" datetime="2026-12-16"><b>16</b><span>дек</span></time>
+          <div class="details">
+            <strong>Ближайшая доставка</strong>
+            <span>Среда, 12:00–13:00</span>
+          </div>
+          <span class="status" id="next-status"><i aria-hidden="true"></i>По графику</span>
+        </li>
+        <li class="delivery">
+          <time class="date" datetime="2026-12-23"><b>23</b><span>дек</span></time>
+          <div class="details"><strong>Второй букет</strong><span>Среда, 12:00–13:00</span></div>
+        </li>
+        <li class="delivery">
+          <time class="date" datetime="2026-12-30"><b>30</b><span>дек</span></time>
+          <div class="details"><strong>Третий букет</strong><span>Среда, 12:00–13:00</span></div>
+        </li>
+        <li class="delivery">
+          <time class="date" datetime="2027-01-06"><b>6</b><span>янв</span></time>
+          <div class="details"><strong>Четвёртый букет</strong><span>Среда, 12:00–13:00</span></div>
+        </li>
+      </ol>
+      <p class="result" id="request-result" role="status" hidden></p>
+      <button class="primary" type="button" id="open-change">Перенести ближайшую доставку</button>
+    </section>
+  </main>
+
+  <footer class="page footer"><span>Демо для «Сезоники» · даты условные</span><span>Кирилл Лебедев</span></footer>
+
+  <dialog id="change-dialog" aria-labelledby="dialog-title">
+    <form id="change-form">
+      <div class="dialog-top">
+        <h2 id="dialog-title">Перенос доставки</h2>
+        <button class="close" type="button" id="close-change" aria-label="Закрыть">×</button>
+      </div>
+      <p class="original">16 декабря, 12:00–13:00</p>
+      <fieldset>
+        <legend>Выберите удобную дату</legend>
+        <label class="choice"><input type="radio" name="date" value="19 декабря" required><span>Суббота, 19 декабря</span></label>
+        <label class="choice"><input type="radio" name="date" value="20 декабря" required><span>Воскресенье, 20 декабря</span></label>
+        <label class="choice"><input type="radio" name="date" value="21 декабря" required><span>Понедельник, 21 декабря</span></label>
+      </fieldset>
+      <p class="note">Менеджер подтвердит дату и время. Остальные доставки останутся по графику.</p>
+      <button class="primary" type="submit">Запросить перенос</button>
+    </form>
+  </dialog>
+</body>
+</html>
